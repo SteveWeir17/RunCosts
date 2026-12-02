@@ -518,6 +518,8 @@ PRIVACY = """<p><b>Placeholder: needs a proper policy before launch.</b></p>
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 def w(name, s): open(os.path.join(OUT, name), "w", encoding="utf-8").write(s)
 for f in ("style.css", "calc.js"): shutil.copy(os.path.join(HERE, "src", f), OUT)
+# Files served as-is (e.g. Google verification)
+for f in os.listdir(os.path.join(HERE, "src", "static")): shutil.copy(os.path.join(HERE, "src", "static", f), OUT)
 w("index.html", home())
 for c in cats: w(cat_slug[c] + ".html", category(c))
 for a in apps: w(a["slug"] + ".html", appliance_page(a))
