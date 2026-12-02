@@ -99,7 +99,7 @@ INTRO = {
  "electric-patio-heater": 'Electric patio heaters use infrared heat to warm people outdoors, but much of the heat is lost to the open air. They cost a lot per hour, so they suit occasional evenings rather than regular use.',
  "ceiling-fan": 'Ceiling fans use very little power and move a lot of air, so they are a cheap way to keep cool. Many can run in reverse in winter to push warm air back down from the ceiling.',
  "bathroom-extractor-fan": 'Bathroom extractor fans are low-powered and run only for short periods. They cost very little to run and help prevent damp and mould.',
- "oled-tv": 'OLED TVs light each pixel individually, so their power use changes with what is on screen: dark scenes use less, bright ones more. Screen size and brightness settings make the biggest difference.',
+ "oled-tv": "OLED TVs light each pixel individually, so their power use changes with what is on screen: dark scenes use less, bright ones more. Overall, an OLED uses roughly the same as an LED TV of the same size, a little less for dark films and a little more for bright content such as sport, and far less than an old plasma set. Screen size and brightness settings make the biggest difference.",
  "smart-speaker": 'Smart speakers stay on all the time, listening for their wake word, but draw only a few watts. Even running all year, they cost very little.',
  "soundbar": 'Soundbars use modest power while playing and little on standby. Turning one fully off with the TV, rather than leaving it on standby, saves a small amount.',
  "streaming-box": 'Streaming sticks and boxes use very little power. Most of the electricity used while streaming comes from the TV, not the box.',
