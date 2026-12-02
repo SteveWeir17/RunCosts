@@ -72,10 +72,11 @@
     });
   }
   function read(){var s={};ids.forEach(function(i){s[i]=parseFloat($(i).value)});return s}
+  function curRate(){return rate}
   function getOp(){try{var v=parseFloat(localStorage.getItem("rc_offpeak"));if(v>0&&v<200)return v}catch(e){}return null}
   function render(){
     if(!D)return;
-    var rate0=rate,op=D.offpeak?getOp():null,rate=op||rate0;
+    var rate0=curRate(),op=D.offpeak?getOp():null,rate=op||rate0;
     if(D.offpeak&&$("opNow"))$("opNow").textContent=op?op.toFixed(2)+"p/kWh (in use)":"not set";
     var s=read();ids.forEach(function(i){$(i+"o").textContent=fmts[i](s[i])});
     var mo=s.mth||D.mo,kUse=null,kWeek,kYear;
