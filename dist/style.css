@@ -79,3 +79,5 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .sortbtn.th{border:0;background:none;padding:0;font-size:inherit;font-weight:700;color:var(--ink)}
 .sortbtn.th.on{color:var(--blue)}
 .sortbtn .arr{font-size:11px}
+.next{display:block;margin-top:4px;color:var(--amber);font-weight:500}
+.nextbox{background:var(--amber-soft);border:1px solid #f3dc8a;border-radius:10px;padding:10px 12px;margin:-6px 0 16px;font-size:15px}

@@ -16,7 +16,10 @@ CAP = {
     "rate": 26.32,
     "period": "1 Oct – 31 Dec 2026",
     "label": "Ofgem price cap average for 1 Oct – 31 Dec 2026 (standard variable tariff, Direct Debit, England, Scotland & Wales).",
+    # Announced next cap; set to "" once it takes effect
+    "next": "The standard tariff price cap rises to 32.69p/kWh on 1 January 2027.",
 }
+NEXT = CAP.get("next", "")
 PREVIEW = "--preview" in sys.argv
 # Ads, partner boxes and email sign-up only appear once they are real (or in preview builds).
 SHOW_ADS = PREVIEW
@@ -201,7 +204,7 @@ def page(title, desc, path, body, extra_head=""):
 </main>
 <footer>
 <p><a href="{link('how-we-calculate')}">How we calculate</a> · <a href="{link('about')}">About</a> · <a href="{link('privacy')}">Privacy &amp; cookies</a></p>
-<p>Costs use the {esc(CAP['label'])} Your rate may differ: tap the rate at the top of any page to use your own. Figures are estimates for typical appliances; check your appliance's label for its actual power.</p>
+<p>Costs use the {esc(CAP['label'])} {esc(NEXT)} Your rate may differ: tap the rate at the top of any page to use your own. Figures are estimates for typical appliances; check your appliance's label for its actual power.</p>
 </footer>
 <dialog id="rateDlg"><div class="dlg">
 <h2 style="margin-top:0">Your electricity unit rate</h2>
@@ -339,7 +342,7 @@ def appliance_page(a):
  </div>
  <div class="card"><b>Adjust for yours</b>
   <div id="controls"><noscript><p class="note">Turn on JavaScript to adjust the figures.</p></noscript></div>
-  <div class="ctl"><label>Your unit rate<output id="rateNow">{R:.2f}p/kWh</output></label><small id="rateWhat">{esc(CAP['label'])}</small>
+  <div class="ctl"><label>Your unit rate<output id="rateNow">{R:.2f}p/kWh</output></label><small id="rateWhat">{esc(CAP['label'])}</small>{('<small class="next">' + esc(NEXT) + '</small>') if NEXT else ''}
   <button class="btn" type="button" data-rate style="margin-top:8px">Change rate</button></div>
   {('<div class="ctl"><label for="opRate">Your off-peak rate<output id="opNow">not set</output></label><small>Usually runs overnight on Economy 7 or an EV tariff. Enter your night rate from your bill or app; leave blank to use the rate above.</small><div class="row" style="margin-top:6px"><input id="opRate" type="number" step="0.01" min="1" max="200" inputmode="decimal" style="width:110px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700"> <span style="align-self:center">p/kWh</span></div></div>') if a["slug"] in OFFPEAK else ''}
   <button class="btn" type="button" id="resetBtn">Reset to typical</button>
@@ -378,6 +381,7 @@ def home():
     body = f"""
 <h1>How much does it cost to run?</h1>
 <p class="lede">Running costs for {len(apps)} household appliances at <b data-rateval>{R:.2f}p/kWh</b>. Pick one, then adjust for your own model, usage and tariff.</p>
+{('<p class="nextbox">' + esc(NEXT) + '</p>') if NEXT else ''}
 <input class="search" id="q" type="search" placeholder="Search appliances, e.g. air fryer" aria-label="Search appliances">
 <div class="grid" id="results" hidden>{search_items}</div>
 <div id="browse">
